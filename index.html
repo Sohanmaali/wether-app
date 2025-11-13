@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse - Interactive Weather App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/869/869869.png" />
+  <link rel="icon" type="image/png" href="https://github.com/Sohanmaali/sohan-portfolio/blob/main/public/assets/images/emoji.png" />
+  <style>
+    body {
+      transition: background 0.8s ease;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-500 to-sky-300 flex items-center justify-center p-6 text-gray-900 transition-all duration-700">
+
+  <main class="glass rounded-3xl p-8 w-full max-w-3xl shadow-2xl fade-in">
+    <header class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+      <h1 class="text-3xl font-extrabold text-white drop-shadow-md">☁️ SkyPulse</h1>
+
+      <div class="flex gap-2 items-center">
+        <input id="cityInput" type="text" placeholder="Search city..."
+          class="px-4 py-2 rounded-lg border-none outline-none bg-white/70 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-blue-400 w-48 sm:w-64" />
+        <button id="searchBtn" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Search</button>
+        <button id="locBtn" title="Use my location" class="p-2 bg-white/70 text-gray-700 rounded-lg hover:bg-white transition">
+          📍
+        </button>
+      </div>
+    </header>
+
+    <div id="status" class="text-center text-sm text-white mb-4"></div>
+
+    <section id="weatherCard" class="hidden fade-in text-center text-white">
+      <img id="weatherIcon" src="" alt="Weather Icon" class="w-28 h-28 mx-auto mb-2 drop-shadow-lg" />
+      <h2 id="place" class="text-2xl font-bold"></h2>
+      <p id="desc" class="capitalize text-lg text-blue-100"></p>
+      <p id="temp" class="text-5xl font-extrabold my-3"></p>
+      <p id="feels" class="text-sm text-blue-100"></p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+        <div class="glass p-4 rounded-lg">
+          <p class="text-xs text-blue-100">💨 Wind</p>
+          <p id="wind" class="text-lg font-semibold">-- m/s</p>
+        </div>
+        <div class="glass p-4 rounded-lg">
+          <p class="text-xs text-blue-100">🌡 Pressure</p>
+          <p id="pressure" class="text-lg font-semibold">-- hPa</p>
+        </div>
+        <div class="glass p-4 rounded-lg">
+          <p class="text-xs text-blue-100">👁 Visibility</p>
+          <p id="visibility" class="text-lg font-semibold">-- km</p>
+        </div>
+        <div class="glass p-4 rounded-lg">
+          <p class="text-xs text-blue-100">🌅 Sunrise / Sunset</p>
+          <p id="sun" class="text-lg font-semibold">-- / --</p>
+        </div>
+      </div>
+
+      <h3 class="mt-8 mb-4 text-xl font-bold">3-Day Forecast</h3>
+      <div id="forecast" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="empty" class="text-center text-white/90 mt-10">
+      <p>Type a city name or use your current location 📍</p>
+    </section>
+
+    <footer class="mt-8 text-xs text-blue-100 text-center">Powered by Sohan.</footer>
+  </main>
+    <script src="script.js"></script>
+</body>
+</html>
